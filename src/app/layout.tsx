@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
+import { Announcer } from '@/components/Announcer';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { sharedOpenGraph, siteDescription, siteName, siteUrl } from '@/lib/metadata';
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         {/* Pages wrap their content in <Container>, so a full-width band (like the homepage promo) can sit above it. */}
         <main className="flex-1">{children}</main>
         <Footer />
+        <Announcer />
       </body>
     </html>
   );

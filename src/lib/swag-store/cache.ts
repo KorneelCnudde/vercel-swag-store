@@ -11,19 +11,26 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
+/** Profile names: `cacheLife(CacheProfile.Catalog)` instead of a string that can silently drift from the config. */
+export const CacheProfile = {
+  Catalog: 'catalog',
+  Product: 'product',
+  Categories: 'categories',
+} as const;
+
 /**
- * Registered in next.config.ts, so `cacheLife('catalog')` etc. are typed. Per profile:
+ * Registered in next.config.ts, so `cacheLife()` only accepts these profiles. Per profile:
  * - stale: how long the browser reuses it without asking the server
  * - revalidate: after this, the next request gets the cached version and refreshes it in the background
  * - expire: after this without requests, the next request waits for fresh data
  */
 export const cacheProfiles = {
   /** Product lists (featured, search results): new products or price changes show up within the hour. */
-  catalog: { stale: 5 * MINUTE, revalidate: HOUR, expire: DAY },
+  [CacheProfile.Catalog]: { stale: 5 * MINUTE, revalidate: HOUR, expire: DAY },
   /** A single product's name, price, description and images. Stock is fetched separately, uncached. */
-  product: { stale: 5 * MINUTE, revalidate: HOUR, expire: DAY },
+  [CacheProfile.Product]: { stale: 5 * MINUTE, revalidate: HOUR, expire: DAY },
   /** Categories hardly ever change. */
-  categories: { stale: HOUR, revalidate: DAY, expire: 7 * DAY },
+  [CacheProfile.Categories]: { stale: HOUR, revalidate: DAY, expire: 7 * DAY },
 } satisfies NextConfig['cacheLife'];
 
 /** Tags for `cacheTag()`, so `revalidateTag()` can refresh exactly the data that changed. */

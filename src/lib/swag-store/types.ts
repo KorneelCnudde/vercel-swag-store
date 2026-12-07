@@ -1,3 +1,5 @@
+import type { ProductCategory } from './routes';
+
 /** Response shapes of the Swag Store API. Prices are integer cents (2800 = $28.00). */
 
 export interface Product {
@@ -32,7 +34,7 @@ export interface Stock {
 }
 
 export interface Category {
-  slug: string;
+  slug: ProductCategory;
   name: string;
   productCount: number;
 }

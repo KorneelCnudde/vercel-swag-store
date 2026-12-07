@@ -1,4 +1,4 @@
-import { ProductCard } from '@/components/ProductCard';
+import { ProductGrid } from '@/components/ProductGrid';
 import { getFeaturedProducts } from '@/lib/swag-store/products';
 
 export const FeaturedProducts = async () => {
@@ -10,13 +10,7 @@ export const FeaturedProducts = async () => {
       <h2 id="featured-heading" className="text-3xl font-semibold tracking-tight text-tertiary">
         Featured products
       </h2>
-      <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6">
-        {products.map((product) => (
-          <li key={product.id}>
-            <ProductCard product={product} />
-          </li>
-        ))}
-      </ul>
+      <ProductGrid products={products} className="mt-8" />
     </section>
   );
 };
