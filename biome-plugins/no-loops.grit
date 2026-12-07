@@ -1,0 +1,12 @@
+// Prefer array methods (map/filter/reduce/some/find) and Promise.all over loops: they say what the code does and
+// can't forget an index or an early `break`. A warning, not an error: a sequential `await` loop is sometimes the
+// clearest option — then add a `biome-ignore` with the reason.
+or {
+  JsForStatement(),
+  JsForOfStatement(),
+  JsForInStatement(),
+  JsWhileStatement(),
+  JsDoWhileStatement()
+} as $loop where {
+  register_diagnostic(span=$loop, message="Prefer array methods (map, filter, reduce, some, find) or Promise.all over loops.", severity="warn")
+}
