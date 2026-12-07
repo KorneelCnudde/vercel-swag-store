@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { routes } from '@/config/routes';
 import { formatPrice } from '@/lib/formatPrice';
 import type { Product } from '@/lib/swag-store/types';
 
@@ -11,7 +12,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const productMainImage = product.images[0];
 
   return (
-    <Link href={`/products/${product.slug}`} className="group block">
+    <Link href={routes.product(product.slug)} className="group block">
       <div className="relative aspect-square overflow-hidden rounded-lg bg-card">
         {productMainImage && (
           <Image

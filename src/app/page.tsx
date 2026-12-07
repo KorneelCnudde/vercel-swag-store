@@ -4,6 +4,7 @@ import { Container } from '@/components/Container';
 import { FeaturedProducts } from '@/components/FeaturedProducts';
 import { Hero } from '@/components/Hero';
 import { PromoBanner, PromoBannerFallback } from '@/components/PromoBanner';
+import { routes } from '@/config/routes';
 import { sharedOpenGraph, siteName } from '@/lib/metadata';
 
 const description = 'Shop featured Vercel swag and this week’s promotion.';
@@ -11,7 +12,7 @@ const description = 'Shop featured Vercel swag and this week’s promotion.';
 // Keeps the root's default title; only the description and Open Graph are page-specific.
 export const metadata: Metadata = {
   description,
-  openGraph: { ...sharedOpenGraph, title: siteName, description, url: '/' },
+  openGraph: { ...sharedOpenGraph, title: siteName, description, url: routes.home() },
 };
 
 export default function HomePage() {
@@ -26,7 +27,7 @@ export default function HomePage() {
         <Hero
           title="Swag for teams who ship."
           description="Tees, hoodies, mugs and desk gear for developers who deploy on Fridays. Built to last longer than your last refactor."
-          cta={{ label: 'Shop all products', href: '/search' }}
+          cta={{ label: 'Shop all products', href: routes.search() }}
           visual={
             <div className="flex aspect-square items-center justify-center sm:aspect-4/5">
               <svg role="img" aria-label="Vercel triangle" viewBox="0 0 76 65" className="w-2/5 fill-tertiary">

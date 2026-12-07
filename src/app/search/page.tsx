@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Container } from '@/components/Container';
+import { routes } from '@/config/routes';
 import { sharedOpenGraph } from '@/lib/metadata';
 
 const title = 'Search';
@@ -8,7 +9,7 @@ const description = 'Search and filter all Vercel swag by name and category.';
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { ...sharedOpenGraph, title, description, url: '/search' },
+  openGraph: { ...sharedOpenGraph, title, description, url: routes.search() },
 };
 
 export default function SearchPage() {
