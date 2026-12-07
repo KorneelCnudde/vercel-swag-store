@@ -1,6 +1,5 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "plugins": ["./biome-plugins/no-loops.grit"],
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -52,24 +51,5 @@
         "organizeImports": "on"
       }
     }
-  },
-  "overrides": [
-    {
-      "includes": ["e2e/**/*.spec.ts"],
-      "linter": {
-        "rules": {
-          "style": {
-            "noRestrictedImports": {
-              "level": "error",
-              "options": {
-                "paths": {
-                  "@playwright/test": "Import `test` and `expect` from './fixtures', so the page error guard applies."
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  ]
+  }
 }

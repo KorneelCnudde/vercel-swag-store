@@ -1,0 +1,78 @@
+@import "tailwindcss";
+/* The palette's CSS variables (--primary, --sand, ...); the colours themselves live in palette.ts. */
+@plugin "./palette-plugin.ts";
+
+/* Design tokens: Tailwind utilities (bg-primary, text-muted-foreground, ...) map onto the palette variables below. */
+@theme inline {
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-tertiary: var(--tertiary);
+  --color-sand: var(--sand);
+  --color-sage-soft: var(--sage-soft);
+  --color-primary-hover: var(--primary-hover);
+  --color-sage: var(--sage);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
+  --color-on-deep-muted: var(--on-deep-muted);
+  --color-primary-on-deep: var(--primary-on-deep);
+  --color-error: var(--error);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  /* Light only. Keeps browser UI (scrollbars, form controls) light. */
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keeps focused and anchored elements clear of the sticky header (h-16 plus the focus outline). */
+  scroll-padding-top: 5rem;
+}
+
+/* One visible focus indicator for every interactive element: deep sage on light surfaces, light sage on the dark band. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.surface-dark :focus-visible {
+  outline-color: var(--primary-on-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  /* Long words and URLs wrap instead of widening the page on small screens. */
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: var(--sage-soft);
+  color: var(--tertiary);
+}
+
+/* In the base layer so border colour utilities (border-input, border-primary…) can override it. */
+@layer base {
+  * {
+    @apply border-border;
+  }
+}

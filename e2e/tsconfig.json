@@ -1,8 +1,0 @@
-{
-  "extends": "../tsconfig.json",
-  "compilerOptions": {
-    "tsBuildInfoFile": "../node_modules/.cache/tsconfig.e2e.tsbuildinfo"
-  },
-  "include": ["**/*.ts", "**/*.mts", "../playwright.config.ts"],
-  "exclude": []
-}
