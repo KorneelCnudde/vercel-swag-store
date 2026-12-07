@@ -1,0 +1,9 @@
+# pnpm settings (pnpm ignores its settings in .npmrc; that file is only for registry and auth).
+
+# Refuse to install on a Node version other than package.json's `engines` (pinned in .nvmrc).
+engineStrict: true
+
+# Dependency install scripts are blocked unless listed here. These ship prebuilt binaries per platform.
+allowBuilds:
+  sharp: false
+  unrs-resolver: false

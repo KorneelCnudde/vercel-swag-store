@@ -1,0 +1,14 @@
+#!/bin/sh
+# Redirect output to stderr.
+exec 1>&2
+
+# Fail on console.log / debugger in staged code.
+. "$(dirname "$0")/dev_debugger_messages_check.sh"
+
+# Lint + format only the staged files, then re-stage whatever Biome fixed.
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+pnpm biome check --staged --write --no-errors-on-unmatched || exit 1
+[ -n "$staged" ] && echo "$staged" | xargs git add --
+
+# Type errors block the commit; the full build runs in CI.
+pnpm typecheck || exit 1
