@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
+import { CartLink, CartLinkFallback } from '@/components/CartLink';
 import { Container } from '@/components/Container';
 import { routes } from '@/config/routes';
 
@@ -23,6 +25,11 @@ export const Header = () => {
             </li>
           </ul>
         </nav>
+        <div className="ml-auto">
+          <Suspense fallback={<CartLinkFallback />}>
+            <CartLink />
+          </Suspense>
+        </div>
       </Container>
     </header>
   );

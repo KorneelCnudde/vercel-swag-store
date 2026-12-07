@@ -15,4 +15,5 @@ export const routes = {
     return params ? `/search?${params}` : '/search';
   },
   product: (slug: string) => `/products/${encodeURIComponent(slug)}`,
+  cart: () => '/cart',
 } as const;

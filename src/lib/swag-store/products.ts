@@ -38,7 +38,7 @@ export const getProduct = async (slug: string) => {
 };
 
 /** Live stock, or `null` if unavailable. Never cached: it can change on every request. */
-export const getProductStock = async (slug: string) => {
-  const result = await swagFetch<Stock>(swagRoutes.productStock(slug));
+export const getProductStock = async (idOrSlug: string) => {
+  const result = await swagFetch<Stock>(swagRoutes.productStock(idOrSlug));
   return result.ok ? result.data : null;
 };

@@ -27,7 +27,7 @@ export const ProductDetails = async ({ params }: { params: Promise<{ slug: strin
         <p className="mt-6 max-w-[60ch] text-lg leading-8 text-pretty">{product.description}</p>
         <div className="mt-10">
           <Suspense fallback={<ProductPurchaseFallback />}>
-            <ProductPurchase slug={product.slug} />
+            <ProductPurchase productId={product.id} />
           </Suspense>
         </div>
       </div>

@@ -5,13 +5,15 @@ interface QuantitySelectorProps {
   max: number;
   onChange: (value: number) => void;
   disabled?: boolean;
+  /** Form field name, so the value is submitted with the form. */
+  name?: string;
 }
 
-const stepButton =
+export const stepButton =
   'inline-flex size-11 items-center justify-center text-lg text-tertiary transition-colors hover:text-primary disabled:opacity-40';
 
 /** −/+ buttons around a number input; the value always stays between 1 and the available stock. */
-export const QuantitySelector = ({ value, max, onChange, disabled = false }: QuantitySelectorProps) => {
+export const QuantitySelector = ({ value, max, onChange, disabled = false, name }: QuantitySelectorProps) => {
   const clamp = (next: number) => Math.min(Math.max(1, next), Math.max(1, max));
 
   return (
@@ -27,6 +29,7 @@ export const QuantitySelector = ({ value, max, onChange, disabled = false }: Qua
       </button>
       <input
         type="number"
+        name={name}
         aria-label="Quantity"
         inputMode="numeric"
         min={1}
