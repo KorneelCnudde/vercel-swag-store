@@ -9,7 +9,6 @@ interface HeroProps {
   visual: ReactNode;
 }
 
-// Sits inside the layout's Container, so it adds no horizontal padding of its own.
 export const Hero = ({ title, description, cta, visual }: HeroProps) => {
   return (
     <section className="grid items-center gap-10 pb-8 sm:pb-12 lg:grid-cols-12 lg:gap-8">
