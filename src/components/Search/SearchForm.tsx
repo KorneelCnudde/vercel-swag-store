@@ -16,14 +16,14 @@ interface SearchFormProps {
 
 /** Search input, category filter and button. Without JavaScript it's a plain GET form to the same URL. */
 export const SearchForm = ({ categories, query, category }: SearchFormProps) => {
-  const { text, selectedCategory, handleTextChange, handleCategoryChange, handleSubmit } = useSearchForm({
+  const { text, selectedCategory, isPending, handleTextChange, handleCategoryChange, handleSubmit } = useSearchForm({
     query,
     category,
   });
 
   return (
-    <search>
-      <form action={routes.search()} method="GET" onSubmit={handleSubmit} className="flex flex-wrap gap-3">
+    <search data-pending={isPending ? '' : undefined}>
+      <form action={routes.search()} onSubmit={handleSubmit} className="flex flex-wrap gap-3">
         <label htmlFor="search-query" className="sr-only">
           Search products
         </label>
@@ -35,10 +35,6 @@ export const SearchForm = ({ categories, query, category }: SearchFormProps) => 
           onChange={handleTextChange}
           placeholder="Search products…"
           autoComplete="off"
-          autoCorrect="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          enterKeyHint="search"
           className={`${field} min-w-0 flex-1 basis-60`}
         />
         <label htmlFor="search-category" className="sr-only">

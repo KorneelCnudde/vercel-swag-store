@@ -34,12 +34,12 @@ export const cacheProfiles = {
 } satisfies NextConfig['cacheLife'];
 
 /** Tags for `cacheTag()`, so `revalidateTag()` can refresh exactly the data that changed. */
-export const cacheTags = {
+export const CacheTag = {
   /** Every product list (featured, search): refresh them all at once, e.g. after a price change. */
-  products: 'products',
+  Products: 'products',
   /** Only the homepage's featured grid. */
-  featuredProducts: 'featured-products',
+  FeaturedProducts: 'featured-products',
   /** One product, by slug. */
-  product: (slug: string) => `product:${slug}`,
-  categories: 'categories',
+  Product: (slug: string) => `product:${slug}`,
+  Categories: 'categories',
 } as const;

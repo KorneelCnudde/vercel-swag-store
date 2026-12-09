@@ -1,15 +1,14 @@
 import { cacheLife, cacheTag } from 'next/cache';
-import { CacheProfile, cacheTags } from './cache';
+import { CacheProfile, CacheTag } from './cache';
 import { swagFetch } from './client';
 import { swagRoutes } from './routes';
 import type { Category } from './types';
 
 /** Every category, for the search filter. Cached: categories hardly ever change. */
-export const getCategories = async () => {
+export const getCategories = async (): Promise<Category[]> => {
   'use cache';
   cacheLife(CacheProfile.Categories);
-  cacheTag(cacheTags.categories);
+  cacheTag(CacheTag.Categories);
 
-  const result = await swagFetch<Category[]>(swagRoutes.categories());
-  return result.ok ? result.data : [];
+  return (await swagFetch<Category[]>(swagRoutes.categories())) ?? [];
 };

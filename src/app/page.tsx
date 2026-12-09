@@ -17,8 +17,6 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    // One wrapper, so after client navigation Next.js scrolls to the top of the page and not past the streaming banner
-    // (it skips elements that aren't rendered yet when picking its scroll target).
     <div>
       <Suspense fallback={<PromoBannerFallback />}>
         <PromoBanner />
@@ -26,7 +24,7 @@ export default function HomePage() {
       <Container className="py-8 sm:py-12">
         <Hero
           title="Swag for teams who ship."
-          description="Tees, hoodies, mugs and desk gear for developers who deploy on Fridays. Built to last longer than your last refactor."
+          description="Tees, hoodies, mugs and desk gear for developers who deploy on Fridays."
           cta={{ label: 'Shop all products', href: routes.search() }}
           visual={
             <div className="flex aspect-square items-center justify-center sm:aspect-4/5">

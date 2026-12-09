@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { Announcer } from '@/components/Announcer';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { sharedOpenGraph, siteDescription, siteName, siteUrl } from '@/lib/metadata';
@@ -34,10 +33,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col bg-background font-sans text-foreground">
         <Header />
-        {/* Pages wrap their content in <Container>, so a full-width band (like the homepage promo) can sit above it. */}
         <main className="flex-1">{children}</main>
         <Footer />
-        <Announcer />
       </body>
     </html>
   );

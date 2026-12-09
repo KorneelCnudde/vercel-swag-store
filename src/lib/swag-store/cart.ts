@@ -27,15 +27,11 @@ export const getCart = async () => {
   const token = await getCartToken();
   if (!token) return null;
 
-  const result = await swagFetch<Cart>(swagRoutes.cart(), { cartToken: token });
-  return result.ok ? result.data : null;
+  return swagFetch<Cart>(swagRoutes.cart(), { cartToken: token });
 };
 
 /** Creates an empty cart at the API. */
-const createCart = async () => {
-  const result = await swagFetch<Cart>(swagRoutes.cartCreate(), { method: 'POST' });
-  return result.ok ? result.data : null;
-};
+const createCart = () => swagFetch<Cart>(swagRoutes.cartCreate(), { method: 'POST' });
 
 /**
  * The visitor's cart; without one (or when it expired at the API) creates a new one and stores its token.

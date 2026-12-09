@@ -4,6 +4,6 @@ import type { Promotion } from './types';
 
 /** A randomly picked active promotion, or `null`. It differs per request, so it is never cached. */
 export const getActivePromotion = async () => {
-  const result = await swagFetch<Promotion>(swagRoutes.promotions());
-  return result.ok && result.data.active ? result.data : null;
+  const promotion = await swagFetch<Promotion>(swagRoutes.promotions());
+  return promotion?.active ? promotion : null;
 };

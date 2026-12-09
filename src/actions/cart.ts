@@ -9,6 +9,7 @@ import type { Cart } from '@/lib/swag-store/types';
 import type { CartActionState } from './cartActionState';
 
 const failed = (message: string): CartActionState => ({ ok: false, message });
+const GENERIC_ERROR = 'Something went wrong, try again.';
 
 /** Form values are strings from the client: only accept a whole number ≥ `min`. */
 const parseQuantity = (value: FormDataEntryValue | null, min: number) => {
@@ -32,18 +33,18 @@ export const addToCart = async (_previous: CartActionState, formData: FormData):
   if (!productId || !quantity) return failed('Choose a valid quantity.');
 
   const cart = await getOrCreateCart();
-  if (!cart) return failed('Could not create a cart, try again.');
+  if (!cart) return failed(GENERIC_ERROR);
 
   const inCart = cart.items.find((item) => item.productId === productId)?.quantity ?? 0;
   const stockError = await checkStock(productId, inCart + quantity);
-  if (stockError) return failed(inCart ? `${stockError} You already have ${inCart} in your cart.` : stockError);
+  if (stockError) return failed(stockError);
 
-  const result = await swagFetch<Cart>(swagRoutes.cart(), {
+  const updatedCart = await swagFetch<Cart>(swagRoutes.cart(), {
     method: 'POST',
     body: { productId, quantity },
     cartToken: cart.token,
   });
-  if (!result.ok) return failed('Could not add to cart, try again.');
+  if (!updatedCart) return failed(GENERIC_ERROR);
 
   // Re-renders the dynamic parts of the page (the header badge) with the new cart.
   refresh();
@@ -66,7 +67,7 @@ export const updateCartItem = async (_previous: CartActionState, formData: FormD
     if (stockError) return failed(stockError);
   }
 
-  const result =
+  const updatedCart =
     quantity === 0
       ? await swagFetch<Cart>(swagRoutes.cartItem(productId), { method: 'DELETE', cartToken: cart.token })
       : await swagFetch<Cart>(swagRoutes.cartItem(productId), {
@@ -74,8 +75,9 @@ export const updateCartItem = async (_previous: CartActionState, formData: FormD
           body: { quantity },
           cartToken: cart.token,
         });
-  if (!result.ok) return failed('Could not update your cart, try again.');
+  if (!updatedCart) return failed(GENERIC_ERROR);
 
   refresh();
-  return { ok: true, message: quantity === 0 ? 'Item removed.' : 'Quantity updated.' };
+  // The updated cart itself is the feedback; only errors get a message.
+  return null;
 };

@@ -15,24 +15,18 @@ const first = (value: string | string[] | undefined) => (Array.isArray(value) ? 
  */
 export const Search = async ({ searchParams }: { searchParams: Promise<SearchParams> }) => {
   const [params, categories] = await Promise.all([searchParams, getCategories()]);
-  const query = first(params.q)?.trim() || undefined;
+  const query = first(params.q)?.trim();
   const category = categories.find(({ slug }) => slug === first(params.category))?.slug;
 
   return (
-    <>
+    <div className="group">
       <SearchForm categories={categories} query={query} category={category} />
-      {/* A new key per search mounts a new boundary, so the loading skeleton shows for every search. */}
-      <Suspense key={`${query}|${category}`} fallback={<ProductGridSkeleton count={SEARCH_LIMIT} className="mt-10" />}>
-        <SearchResults query={query} category={category} />
-      </Suspense>
-    </>
+      {/* The old results stay on screen, dimmed, while the next search loads. */}
+      <div className="transition-opacity group-has-data-pending:opacity-50">
+        <Suspense fallback={<ProductGridSkeleton count={SEARCH_LIMIT} className="mt-10" />}>
+          <SearchResults query={query} category={category} />
+        </Suspense>
+      </div>
+    </div>
   );
 };
-
-/** Placeholder form + grid while the URL and categories load. */
-export const SearchSkeleton = () => (
-  <>
-    <div className="h-11 rounded-lg bg-muted motion-safe:animate-pulse" />
-    <ProductGridSkeleton count={SEARCH_LIMIT} className="mt-10" />
-  </>
-);

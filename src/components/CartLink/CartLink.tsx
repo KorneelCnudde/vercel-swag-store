@@ -30,7 +30,7 @@ const CartLinkView = ({ count }: { count?: number }) => (
         aria-hidden="true"
         className="absolute top-0.5 right-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-semibold text-primary-foreground"
       >
-        {count > 99 ? '99+' : count}
+        {count}
       </span>
     )}
   </Link>
