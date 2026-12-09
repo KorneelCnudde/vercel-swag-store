@@ -15,6 +15,15 @@ pnpm dev
 
 `pnpm lint` runs Biome, `pnpm build` makes a production build.
 
+## How this was built
+
+### Project setup
+
+I started from my own Next.js starter that I use for most projects. It has the tooling I always use:
+Biome, Playwright, husky and a CI workflow. That is why the first commit is already big.
+Everything for this assignment (the API layer, pages, cart, search and caching) is built on top of
+it, in the commits after that.
+
 ## Architecture
 
 For every part I write down what I chose, why, and what I did not choose.
